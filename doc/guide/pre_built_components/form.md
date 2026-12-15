@@ -42,6 +42,13 @@ end
 
 Note that the inputs and schema are two completely different concepts that are not auto-inferred from each other. You must make sure that they always correspond. If you forget to mention a field in `schema_fields`, posting the form will fail. Luckily, Schemacop's excellent error messaging will explain which parameter is prohibited.
 
+Params the schema rejects raise `Schemacop::Exceptions::ValidationError`, which Compony registers in Rails'
+`config.action_dispatch.rescue_responses` as `:bad_request`: the request ends with a 400 instead of a 500. An app that
+handles the error itself (`rescue_from`) keeps doing so, and one that wants it back as a 500 deletes the entry in
+`config/application.rb`. The schema line of an `:anchormodel` field only accepts the keys of its Anchormodel class (or
+blank), so a key no input offers is a bad request as well rather than an error on assignment. For an attribute holding
+several Anchormodels (`belongs_to_anchormodels`), it accepts an array of keys as well as a comma-separated string.
+
 Numeric inputs get the browser limits `min` and `max` from the model's numericality validator, e.g.
 `validates :age, numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: 150 }`. This is done by SimpleForm's
 `min_max` component, which your SimpleForm wrapper must use: `b.use :min_max` in `config/initializers/simple_form.rb`.

@@ -10,6 +10,31 @@ module Compony
         return transform_and_join(data.send(@name), controller:) { |el| el&.label }
       end
 
+      # Only accepts the keys of the Anchormodel class, such that a key no form offers is a bad request (400) rather than an error
+      # on assignment (500). Blank is accepted, as the model decides whether the attribute may be empty. An attribute holding
+      # several Anchormodels (`belongs_to_anchormodels`) takes an array of keys or a comma-separated string of keys.
+      # A field whose model does not know it as an Anchormodel attribute keeps accepting any value.
+      def schema_line
+        am_attr = @model_class.try(:anchormodel_attributes)&.[](@name)
+        return super if am_attr.nil?
+        local_schema_key = @schema_key # Capture schema_key as it will not be available within the lambda
+        key = Regexp.union(am_attr.anchormodel_class.all.map { |entry| entry.key.to_s })
+        single_key_pattern = /\A#{key}?\z/
+        if am_attr.multiple?
+          key_list_pattern = /\A(?:#{key}(?:,#{key})*)?\z/
+          return proc do
+            any_of? local_schema_key do
+              str pattern: key_list_pattern
+              ary do
+                list :string, pattern: single_key_pattern
+              end
+            end
+          end
+        else
+          return proc { str? local_schema_key, pattern: single_key_pattern }
+        end
+      end
+
       def simpleform_input_hidden(form, _component, name: nil, **input_opts)
         if form.object
           selected_cst = form.object.send(@name)

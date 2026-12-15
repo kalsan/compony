@@ -27,6 +27,14 @@
   `List`, `Show` and the default `ransackable_attributes` use it now. Forms keep using `permitted_attributes`, so the
   primary key stays out of mass assignment.
 
+- Reject unknown Anchormodel keys in forms and answer rejected form params with 400 Bad Request instead of 500. The
+  `schema_line` of an `:anchormodel` field now only accepts the keys of the field's Anchormodel class or blank (one key,
+  or for `belongs_to_anchormodels` an array of keys or a comma-separated string of keys); before, it accepted any value and
+  an unknown key raised on assignment. A field whose model has no such Anchormodel attribute accepts any value as before.
+  Compony also registers `Schemacop::Exceptions::ValidationError` as `:bad_request` in
+  `config.action_dispatch.rescue_responses`, so every app answers params its form schemas reject with 400. Apps handling
+  that error with `rescue_from` are unaffected; per-form key checks written as `schema_line` can go.
+
 ## Steps to take
 
 - Wherever your app reads `current_ability.permitted_attributes(...)` to decide what to *display, filter or sort* (own
