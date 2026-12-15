@@ -6,13 +6,13 @@
 <title>
   Class: Compony::ComponentMixins::Default::Standalone::VerbDsl
   
-    &mdash; Documentation by YARD 0.9.34
+    &mdash; Documentation by YARD 0.9.47
   
 </title>
 
-  <link rel="stylesheet" href="../../../../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../../../../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../../../../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../../../../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Compony::ComponentMixins::Default::Standalone::VerbDsl";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../../../../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -96,16 +98,15 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>lib/compony/component_mixins/default/standalone/verb_dsl.rb</dd>
+    <dd>lib/compony/component_mixins/default/standalone/verb_dsl.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>DSL for speficying verb configs within a standalone config.</p>
-
+    <p>DSL for speficying verb configs within a standalone config.</p>
 
   </div>
 </div>
@@ -182,9 +183,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>DSL Mandatory.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>DSL Mandatory.</p></div></span>
   
 </li>
 
@@ -206,9 +205,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Internal, do not use.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Internal, do not use.</p></div></span>
   
 </li>
 
@@ -232,9 +229,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>A new instance of VerbDsl.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>A new instance of VerbDsl.</p></div></span>
   
 </li>
 
@@ -256,9 +251,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>DSL Last step in the lifecycle.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>DSL Last step in the lifecycle.</p></div></span>
   
 </li>
 
@@ -280,14 +273,13 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>For internal usage only, processes the block and returns a config hash.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>For internal usage only, processes the block and returns a config hash.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
@@ -305,9 +297,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns a new instance of VerbDsl.</p>
-
+    <p>Returns a new instance of VerbDsl.</p>
 
   </div>
 </div>
@@ -369,9 +359,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p class="note returns_void">This method returns an undefined value.</p>
-<p>DSL Mandatory. The block must return truthy iff <code>current_ability</code> may access the component over this verb; a falsy result raises <code>CanCan::AccessDenied</code>.</p>
-
+    <p class="note returns_void">This method returns an undefined value.</p><p>DSL
+Mandatory. The block must return truthy iff <code>current_ability</code> may access the component over this verb;
+a falsy result raises <code>CanCan::AccessDenied</code>.</p>
 
   </div>
 </div>
@@ -388,9 +378,7 @@
       
       
         
-        <div class='inline'>
-<p>Runs in the component’s request context; returns truthy to grant access.</p>
-</div>
+        <div class='inline'><p>Runs in the component's request context; returns truthy to grant access.</p></div>
       
     </li>
   
@@ -428,9 +416,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Internal, do not use</p>
-
+    <p>Internal, do not use</p>
 
   </div>
 </div>
@@ -475,9 +461,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p class="note returns_void">This method returns an undefined value.</p>
-<p>DSL Last step in the lifecycle. May redirect or render. If omitted, the default is <code>render_standalone</code>. NOTE: overriding <code>respond</code> replaces the default, which is where <code>authorize</code> is evaluated - re-check authorization yourself.</p>
-
+    <p class="note returns_void">This method returns an undefined value.</p><p>DSL
+Last step in the lifecycle. May redirect or render. If omitted, the default is <code>render_standalone</code>.
+NOTE: overriding <code>respond</code> replaces the default, which is where <code>authorize</code> is evaluated - re-check authorization yourself.</p>
 
   </div>
 </div>
@@ -497,9 +483,7 @@
       
       
         &mdash;
-        <div class='inline'>
-<p>Format this block responds to; <code>nil</code> means “all other formats”.</p>
-</div>
+        <div class='inline'><p>Format this block responds to; <code>nil</code> means &quot;all other formats&quot;.</p></div>
       
     </li>
   
@@ -516,9 +500,7 @@
       
       
         
-        <div class='inline'>
-<p>Runs in the component’s request context; renders or redirects.</p>
-</div>
+        <div class='inline'><p>Runs in the component's request context; renders or redirects.</p></div>
       
     </li>
   
@@ -556,9 +538,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>For internal usage only, processes the block and returns a config hash.</p>
-
+    <p>For internal usage only, processes the block and returns a config hash.</p>
 
   </div>
 </div>
@@ -603,9 +583,9 @@
 </div>
 
       <div id="footer">
-  Generated on Wed Nov 25 14:15:38 2026 by
+  Generated on Tue Dec 15 12:23:16 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.34 (ruby-3.4.9).
+  0.9.47 (ruby-4.0.10).
 </div>
 
     </div>

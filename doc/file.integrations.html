@@ -6,13 +6,13 @@
 <title>
   File: integrations
   
-    &mdash; Documentation by YARD 0.9.34
+    &mdash; Documentation by YARD 0.9.47
   
 </title>
 
-  <link rel="stylesheet" href="css/style.css" type="text/css" />
+  <link rel="stylesheet" href="css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="css/common.css" type="text/css" />
+  <link rel="stylesheet" href="css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "integrations";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="file_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -57,16 +59,15 @@
         <div class="clear"></div>
       </div>
 
-      <div id="content"><div id='filecontents'>
-<p><a href="/README_md.html#guide--documentation">Back to the guide</a></p>
-
-<h1 id="integrations--companion-gems">Integrations &amp; companion gems</h1>
-
-<p>What Compony pulls in, what it optionally lights up, and what you are expected to add yourself. The authoritative source for hard dependencies and their version constraints is the <code>:gemspec</code> task in <a href="/Rakefile"><code>Rakefile</code></a> (it generates <code>compony.gemspec</code>); the table below mirrors it and must be updated together with it (see <a href="/doc/guide/maintaining_md.html">maintaining.md</a>).</p>
-
-<h2 id="hard-runtime-dependencies-installed-automatically">Hard runtime dependencies (installed automatically)</h2>
-
-<table role="table">
+      <div id="content"><div id='filecontents'><p><a href="/README.md#guide--documentation">Back to the guide</a></p>
+<h1 id="Integrations___companion_gems">Integrations &amp; companion gems</h1>
+<p>What Compony pulls in, what it optionally lights up, and what you are expected to add
+yourself. The authoritative source for hard dependencies and their version constraints is
+the <code>:gemspec</code> task in <a href="/Rakefile"><code>Rakefile</code></a> (it generates <code>compony.gemspec</code>); the table
+below mirrors it and must be updated together with it (see
+<a href="/doc/guide/maintaining.md">maintaining.md</a>).</p>
+<h2 id="Hard_runtime_dependencies__installed_automatically_">Hard runtime dependencies (installed automatically)</h2>
+<table>
 <thead>
 <tr>
 <th>Gem</th>
@@ -98,7 +99,7 @@
 <tr>
 <td><code>simple_form</code></td>
 <td><code>&gt;= 5.3.1</code></td>
-<td>The form builder behind the Form component’s <code>field</code>.</td>
+<td>The form builder behind the Form component's <code>field</code>.</td>
 </tr>
 <tr>
 <td><code>dslblend</code></td>
@@ -117,18 +118,15 @@
 </tr>
 </tbody>
 </table>
-
 <p>The Ruby floor is <code>&gt;= 3.3.5</code> (<code>required_ruby_version</code>).</p>
-
 <blockquote>
-<p>Version note: the gemspec requires <code>rails &gt;= 7.2.1</code>. If the README’s prose mentions an older range, the gemspec wins — keep them in sync when bumping (see maintaining.md).</p>
+<p>Version note: the gemspec requires <code>rails &gt;= 7.2.1</code>. If the README's prose mentions an
+older range, the gemspec wins — keep them in sync when bumping (see maintaining.md).</p>
 </blockquote>
-
-<h2 id="optional--presence-unlocks-a-feature">Optional — presence unlocks a feature</h2>
-
-<p>These are <strong>not</strong> declared dependencies; Compony detects them and enables behavior if they are in the host app’s bundle.</p>
-
-<table role="table">
+<h2 id="Optional___presence_unlocks_a_feature">Optional — presence unlocks a feature</h2>
+<p>These are <strong>not</strong> declared dependencies; Compony detects them and enables behavior if they
+are in the host app's bundle.</p>
+<table>
 <thead>
 <tr>
 <th>Gem</th>
@@ -138,50 +136,57 @@
 <tbody>
 <tr>
 <td><code>active_type</code></td>
-<td><code>Compony::VirtualModel</code> (loaded only if <code>ActiveType::Object</code> is defined). Non-persistent / upload / wizard forms — <a href="/doc/guide/patterns_md.html#12-virtual-model-for-non-persistent--upload-forms">patterns §12</a>, <a href="/doc/guide/virtual_models_md.html">virtual_models.md</a>.</td>
+<td><code>Compony::VirtualModel</code> (loaded only if <code>ActiveType::Object</code> is defined). Non-persistent / upload / wizard forms — <a href="/doc/guide/patterns.md#12-virtual-model-for-non-persistent--upload-forms">patterns §12</a>, <a href="/doc/guide/virtual_models.md">virtual_models.md</a>.</td>
 </tr>
 <tr>
 <td><code>ransack</code></td>
-<td>List filtering, sorting links and the sort select in <a href="/doc/guide/pre_built_components/list_md.html"><code>List</code></a>. Without it, declare no <code>filter</code>/<code>sort</code> and those UIs stay off. Setup: <a href="#ransack">Ransack</a> below.</td>
+<td>List filtering, sorting links and the sort select in <a href="/doc/guide/pre_built_components/list.md"><code>List</code></a>. Without it, declare no <code>filter</code>/<code>sort</code> and those UIs stay off. Setup: <a href="#ransack">Ransack</a> below.</td>
 </tr>
 </tbody>
 </table>
-
-<h3 id="ransack">Ransack</h3>
-
-<p>To enable filtering and sorting in <a href="/doc/guide/pre_built_components/list_md.html"><code>List</code></a>, add the gem to the host app’s <code>Gemfile</code>; Compony detects it via <code>defined?(Ransack)</code>, no initializer needed:</p>
-
+<h3 id="Ransack">Ransack</h3>
+<p>To enable filtering and sorting in <a href="/doc/guide/pre_built_components/list.md"><code>List</code></a>, add the
+gem to the host app's <code>Gemfile</code>; Compony detects it via <code>defined?(Ransack)</code>, no initializer
+needed:</p>
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_gem'>gem</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>ransack</span><span class='tstring_end'>&#39;</span></span>
 </code></pre>
-
-<p>Ransack only searches and sorts by attributes a model explicitly allows. Compony fills in that allowlist for you: <code>Compony::ModelMixin</code> defines</p>
-
+<p>Ransack only searches and sorts by attributes a model explicitly allows. Compony fills in that
+allowlist for you: <code>Compony::ModelMixin</code> defines</p>
 <pre class="code ruby"><code class="ruby"><span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_ransackable_attributes'>ransackable_attributes</span><span class='lparen'>(</span><span class='id identifier rubyid_auth_object'>auth_object</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_auth_object'>auth_object</span><span class='period'>.</span><span class='id identifier rubyid_permitted_attributes'>permitted_attributes</span><span class='lparen'>(</span><span class='symbol'>:read</span><span class='comma'>,</span> <span class='kw'>self</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_map'>map</span><span class='lparen'>(</span><span class='op'>&amp;</span><span class='symbol'>:to_s</span><span class='rparen'>)</span>
 <span class='kw'>end</span>
 </code></pre>
-
-<p>and <code>List</code> passes <code>auth_object: controller.current_ability</code>. So a user can filter and sort only by the attributes CanCanCan lets them <code>:read</code>. A field’s auto-generated filter therefore needs both a <code>field</code> declaration and read permission on it.</p>
-
+<p>and <code>List</code> passes <code>auth_object: controller.current_ability</code>. So a user can filter and sort only
+by the attributes CanCanCan lets them <code>:read</code>. A field's auto-generated filter therefore needs
+both a <code>field</code> declaration and read permission on it.</p>
 <p>What you still provide yourself:</p>
-<ul><li>
-<p><strong><code>ransackable_associations</code></strong> when a filter or sort goes through an association, e.g. <code>filter :customer_name_cont</code>. Compony does not define it, so Ransack refuses such searches until the model allows them:</p>
-</li></ul>
-
-<p><code>ruby  def self.ransackable_associations(_auth_object = nil)    %w[customer]  end  </code></p>
-<ul><li>
+<ul>
+<li>
+<p><strong><code>ransackable_associations</code></strong> when a filter or sort goes through an association, e.g.
+<code>filter :customer_name_cont</code>. Compony's default returns <code>[]</code> (no association is
+searchable), so override it in the model to allow the associations you need:</p>
+<pre class="code ruby"><code class="ruby"><span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_ransackable_associations'>ransackable_associations</span><span class='lparen'>(</span><span class='id identifier rubyid__auth_object'>_auth_object</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='rparen'>)</span>
+  <span class='qwords_beg'>%w[</span><span class='tstring_content'>customer</span><span class='tstring_end'>]</span></span>
+<span class='kw'>end</span>
+</code></pre>
+</li>
+<li>
 <p><strong><code>ransackable_scopes</code></strong> when a filter calls a model scope.</p>
-</li><li>
-<p><strong>Your own <code>Model.ransack(...)</code> calls outside <code>List</code></strong> must pass <code>auth_object: current_ability</code>. Without it, Compony’s default calls <code>permitted_attributes</code> on <code>nil</code> and raises <code>NoMethodError</code>. Alternatively, override <code>ransackable_attributes</code> in the model, which also replaces the permission-based default for <code>List</code>.</p>
-</li></ul>
-
-<p>Default filter per field type (see <code>ransack_filter_name</code> in <code>lib/compony/model_fields/</code>): <code>&lt;field&gt;_cont</code> (text search), <code>&lt;field&gt;_eq</code> for <code>:integer</code>, a select for <code>:boolean</code> and <code>:anchormodel</code>.</p>
-
-<h2 id="app-side-companions-you-add-these">App-side companions (you add these)</h2>
-
-<p>Compony is UI- and auth-agnostic; these are conventional choices in real apps, pulled in by your app, not by Compony.</p>
-
-<table role="table">
+</li>
+<li>
+<p><strong>Your own <code>Model.ransack(...)</code> calls outside <code>List</code></strong> must pass
+<code>auth_object: current_ability</code>. Without it, Compony's default calls <code>permitted_attributes</code>
+on <code>nil</code> and raises <code>NoMethodError</code>. Alternatively, override <code>ransackable_attributes</code> in
+the model, which also replaces the permission-based default for <code>List</code>.</p>
+</li>
+</ul>
+<p>Default filter per field type (see <code>ransack_filter_name</code> in <code>lib/compony/model_fields/</code>):
+<code>&lt;field&gt;_cont</code> (text search), <code>&lt;field&gt;_eq</code> for <code>:integer</code>, a select for <code>:boolean</code> and
+<code>:anchormodel</code>.</p>
+<h2 id="App_side_companions__you_add_these_">App-side companions (you add these)</h2>
+<p>Compony is UI- and auth-agnostic; these are conventional choices in real apps, pulled in
+by your app, not by Compony.</p>
+<table>
 <thead>
 <tr>
 <th>Concern</th>
@@ -193,17 +198,17 @@
 <tr>
 <td>Authentication</td>
 <td>Devise, or a custom login component + <code>Compony.authentication_before_action=</code></td>
-<td>Compony ships <strong>no</strong> auth (<a href="/README_md.html">README</a>); token-link flows → <a href="/doc/guide/patterns_md.html#18-signed-token-capability-links-auth-less-onboarding--magic-links">patterns §18</a></td>
+<td>Compony ships <strong>no</strong> auth (<a href="/README.md">README</a>); token-link flows → <a href="/doc/guide/patterns.md#18-signed-token-capability-links-auth-less-onboarding--magic-links">patterns §18</a></td>
 </tr>
 <tr>
 <td>Turbo / Stimulus</td>
 <td><code>turbo-rails</code>, <code>stimulus-rails</code></td>
-<td>Compony fully supports Turbo Drive; inline-edit → <a href="/doc/guide/patterns_md.html#15-inline-edit-card-with-a-turbo-frame">patterns §15</a>, ajax PATCH → <a href="/doc/guide/patterns_md.html#17-inline-patch-without-a-form-reorder--quick-toggle">patterns §17</a></td>
+<td>Compony fully supports Turbo Drive; inline-edit → <a href="/doc/guide/patterns.md#15-inline-edit-card-with-a-turbo-frame">patterns §15</a>, ajax PATCH → <a href="/doc/guide/patterns.md#17-inline-patch-without-a-form-reorder--quick-toggle">patterns §17</a></td>
 </tr>
 <tr>
 <td>Select / date inputs</td>
 <td>TomSelect, Flatpickr (as registered <code>simple_form</code> inputs)</td>
-<td><code>field(:x, as: :tom_select/:flatpickr_*)</code> — <a href="/doc/guide/patterns_md.html#5-custom-form--schemacop-kept-in-sync">patterns §5–6</a></td>
+<td><code>field(:x, as: :tom_select/:flatpickr_*)</code> — <a href="/doc/guide/patterns.md#5-custom-form--schemacop-kept-in-sync">patterns §5–6</a></td>
 </tr>
 <tr>
 <td>i18n</td>
@@ -213,34 +218,30 @@
 <tr>
 <td>File handling</td>
 <td>ActiveStorage (+ a variant/processor)</td>
-<td>Attachment fields, virtual-model uploads — <a href="/doc/guide/patterns_md.html#12-virtual-model-for-non-persistent--upload-forms">patterns §12</a></td>
+<td>Attachment fields, virtual-model uploads — <a href="/doc/guide/patterns.md#12-virtual-model-for-non-persistent--upload-forms">patterns §12</a></td>
 </tr>
 <tr>
 <td>PDF / CSV</td>
 <td>Prawn / wicked_pdf, Ruby <code>CSV</code></td>
-<td>Export endpoints — <a href="/doc/guide/patterns_md.html#10-csv--pdf-via-respond-format">patterns §10</a></td>
+<td>Export endpoints — <a href="/doc/guide/patterns.md#10-csv--pdf-via-respond-format">patterns §10</a></td>
 </tr>
 <tr>
 <td>Signed tokens</td>
 <td><code>jwt</code></td>
-<td>Capability links — <a href="/doc/guide/patterns_md.html#18-signed-token-capability-links-auth-less-onboarding--magic-links">patterns §18</a></td>
+<td>Capability links — <a href="/doc/guide/patterns.md#18-signed-token-capability-links-auth-less-onboarding--magic-links">patterns §18</a></td>
 </tr>
 </tbody>
 </table>
-
-<p>Incompatibility: <code>tailwindcss-rails</code> purges Compony component CSS (component HTML is not in <code>app/views</code>); see <a href="/doc/guide/gotchas_md.html#13-tailwindcss-rails-purges-compony-styles">gotchas.md #13</a>.</p>
-
-<h2 id="development-dependencies">Development dependencies</h2>
-
+<p>Incompatibility: <code>tailwindcss-rails</code> purges Compony component CSS (component HTML is not in
+<code>app/views</code>); see <a href="/doc/guide/gotchas.md#13-tailwindcss-rails-purges-compony-styles">gotchas.md #13</a>.</p>
+<h2 id="Development_dependencies">Development dependencies</h2>
 <p><code>yard &gt;= 0.9.28</code> (docs), <code>rubocop &gt;= 1.48</code>, <code>rubocop-rails &gt;= 2.18.0</code> (lint).</p>
-
-<p><a href="/README_md.html#guide--documentation">Guide index</a></p>
-</div></div>
+<p><a href="/README.md#guide--documentation">Guide index</a></p></div></div>
 
       <div id="footer">
-  Generated on Wed Nov 25 14:15:36 2026 by
+  Generated on Tue Dec 15 12:23:15 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.34 (ruby-3.4.9).
+  0.9.47 (ruby-4.0.10).
 </div>
 
     </div>

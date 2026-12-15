@@ -6,13 +6,13 @@
 <title>
   Class: Compony::ComponentMixins::Default::Standalone::StandaloneDsl
   
-    &mdash; Documentation by YARD 0.9.34
+    &mdash; Documentation by YARD 0.9.47
   
 </title>
 
-  <link rel="stylesheet" href="../../../../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../../../../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../../../../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../../../../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Compony::ComponentMixins::Default::Standalone::StandaloneDsl";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../../../../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -96,16 +98,16 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>lib/compony/component_mixins/default/standalone/standalone_dsl.rb</dd>
+    <dd>lib/compony/component_mixins/default/standalone/standalone_dsl.rb
+</dd>
   </dl>
   
 </div>
 
 <h2>Overview</h2><div class="docstring">
   <div class="discussion">
-    
-<p>Wrapper and DSL helper for component’s standalone config Pass <code>provide_defaults</code> true if this is the first standalone DSL of a component. Pass false if it is a subsequent one (e.g. if subclassed comp)</p>
-
+    <p>Wrapper and DSL helper for component's standalone config
+Pass <code>provide_defaults</code> true if this is the first standalone DSL of a component. Pass false if it is a subsequent one (e.g. if subclassed comp)</p>
 
   </div>
 </div>
@@ -124,9 +126,7 @@
         <dt id="DEFAULT_CONFIG-constant" class="">DEFAULT_CONFIG =
           <div class="docstring">
   <div class="discussion">
-    
-<p>Defaults injected only on the first <code>standalone</code> call. Kept out of subsequent calls so inherited values survive.</p>
-
+    <p>Defaults injected only on the first <code>standalone</code> call. Kept out of subsequent calls so inherited values survive.</p>
 
   </div>
 </div>
@@ -177,9 +177,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>A new instance of StandaloneDsl.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>A new instance of StandaloneDsl.</p></div></span>
   
 </li>
 
@@ -201,9 +199,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>DSL method.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>DSL method.</p></div></span>
   
 </li>
 
@@ -225,9 +221,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>DSL method.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>DSL method.</p></div></span>
   
 </li>
 
@@ -249,9 +243,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>DSL method.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>DSL method.</p></div></span>
   
 </li>
 
@@ -273,9 +265,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>For internal usage only, processes the block and returns a config hash.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>For internal usage only, processes the block and returns a config hash.</p></div></span>
   
 </li>
 
@@ -297,14 +287,13 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>DSL method.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>DSL method.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
@@ -322,9 +311,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Returns a new instance of StandaloneDsl.</p>
-
+    <p>Returns a new instance of StandaloneDsl.</p>
 
   </div>
 </div>
@@ -398,9 +385,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p class="note returns_void">This method returns an undefined value.</p>
-<p>DSL method. Sets the Rails layout (under <code>app/views/layouts</code>) used to render this component. Defaults to Rails’ default (<code>layouts/application</code>) if never called.</p>
-
+    <p class="note returns_void">This method returns an undefined value.</p><p>DSL method. Sets the Rails layout (under <code>app/views/layouts</code>) used to render this component.
+Defaults to Rails' default (<code>layouts/application</code>) if never called.</p>
 
   </div>
 </div>
@@ -418,9 +404,7 @@
       
       
         &mdash;
-        <div class='inline'>
-<p>Layout name, as passed to a Rails controller’s <code>render</code>.</p>
-</div>
+        <div class='inline'><p>Layout name, as passed to a Rails controller's <code>render</code>.</p></div>
       
     </li>
   
@@ -459,9 +443,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p class="note returns_void">This method returns an undefined value.</p>
-<p>DSL method. Disables app authentication for this standalone (an <code>authorize</code> block is still mandatory).</p>
-
+    <p class="note returns_void">This method returns an undefined value.</p><p>DSL method. Disables app authentication for this standalone (an <code>authorize</code> block is still mandatory).</p>
 
   </div>
 </div>
@@ -500,9 +482,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p class="note returns_void">This method returns an undefined value.</p>
-<p>DSL method. Disables forgery protection (CSRF) for this standalone’s controller action.</p>
-
+    <p class="note returns_void">This method returns an undefined value.</p><p>DSL method. Disables forgery protection (CSRF) for this standalone's controller action.</p>
 
   </div>
 </div>
@@ -541,9 +521,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>For internal usage only, processes the block and returns a config hash.</p>
-
+    <p>For internal usage only, processes the block and returns a config hash.</p>
 
   </div>
 </div>
@@ -612,9 +590,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p class="note returns_void">This method returns an undefined value.</p>
-<p>DSL method. Defines the config for one HTTP verb. The block runs within the verb DSL; positional and named arguments are forwarded to it. Call at most once per verb per standalone.</p>
-
+    <p class="note returns_void">This method returns an undefined value.</p><p>DSL method. Defines the config for one HTTP verb. The block runs within the verb DSL; positional and named
+arguments are forwarded to it. Call at most once per verb per standalone.</p>
 
   </div>
 </div>
@@ -632,9 +609,7 @@
       
       
         &mdash;
-        <div class='inline'>
-<p>The HTTP verb (one of <code>:get :head :post :put :delete :connect :options :trace :patch</code>).</p>
-</div>
+        <div class='inline'><p>The HTTP verb (one of <code>:get :head :post :put :delete :connect :options :trace :patch</code>).</p></div>
       
     </li>
   
@@ -698,9 +673,9 @@
 </div>
 
       <div id="footer">
-  Generated on Wed Nov 25 14:15:38 2026 by
+  Generated on Tue Dec 15 12:23:16 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.34 (ruby-3.4.9).
+  0.9.47 (ruby-4.0.10).
 </div>
 
     </div>

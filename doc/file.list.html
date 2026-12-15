@@ -6,13 +6,13 @@
 <title>
   File: list
   
-    &mdash; Documentation by YARD 0.9.34
+    &mdash; Documentation by YARD 0.9.47
   
 </title>
 
-  <link rel="stylesheet" href="css/style.css" type="text/css" />
+  <link rel="stylesheet" href="css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="css/common.css" type="text/css" />
+  <link rel="stylesheet" href="css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "list";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="file_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -57,21 +59,20 @@
         <div class="clear"></div>
       </div>
 
-      <div id="content"><div id='filecontents'><ul><li>
-<p><a href="/README_md.html#guide--documentation">Back to the guide</a></p>
-</li><li>
-<p><a href="/doc/guide/pre_built_components_md.html">List of pre-built components</a></p>
-</li></ul>
-
-<h1 id="pre-built-components-list">Pre-built components: List</h1>
-
-<p><code>Compony::Components::List</code> is a resourceful component that renders a table/list of records. It is <strong>not</strong> standalone — it is meant to be nested, typically inside <a href="./index_md.html"><code>Index</code></a> of the same family or <a href="./show_md.html"><code>Show</code></a> of an owning family, via <code>render_sub_comp(:list, collection)</code>.</p>
-
-<p>Features: field-inferred or custom columns, per-row intents, pagination, and — when the <a href="https://github.com/activerecord-hackery/ransack">Ransack</a> gem is present and at least one sort/filter is declared — sorting links, a sort select, and a filter/search form.</p>
-
-<h2 id="column-dsl">Column DSL</h2>
-
-<table role="table">
+      <div id="content"><div id='filecontents'><ul>
+<li><a href="/README.md#guide--documentation">Back to the guide</a></li>
+<li><a href="/doc/guide/pre_built_components.md">List of pre-built components</a></li>
+</ul>
+<h1 id="Pre_built_components__List">Pre-built components: List</h1>
+<p><code>Compony::Components::List</code> is a resourceful component that renders a table/list of
+records. It is <strong>not</strong> standalone — it is meant to be nested, typically inside
+<a href="./index.md"><code>Index</code></a> of the same family or <a href="./show.md"><code>Show</code></a> of an owning family, via
+<code>render_sub_comp(:list, collection)</code>.</p>
+<p>Features: field-inferred or custom columns, per-row intents, pagination, and — when the
+<a href="https://github.com/activerecord-hackery/ransack">Ransack</a> gem is present and at least one
+sort/filter is declared — sorting links, a sort select, and a filter/search form.</p>
+<h2 id="Column_DSL">Column DSL</h2>
+<table>
 <thead>
 <tr>
 <th>Method</th>
@@ -82,8 +83,10 @@
 <tbody>
 <tr>
 <td><code>column</code></td>
-<td><code>column(:name, label: nil, class: nil, link_opts: {}) { |record| ... }</code></td>
-<td>Add/define a column. No block → model-field column (auto label, value via <code>value_for</code>, only if <code>:index</code> permitted). Block is instance-exec’d per row and renders the cell.</td>
+<td>`column(:name, label: nil, class: nil, link_opts: {}) { \</td>
+<td>record\</td>
+<td>... }`</td>
+<td>Add/define a column. No block → model-field column (auto label, value via <code>value_for</code>, only if <code>:index</code> permitted). Block is instance-exec'd per row and renders the cell.</td>
 </tr>
 <tr>
 <td><code>columns</code></td>
@@ -97,7 +100,6 @@
 </tr>
 </tbody>
 </table>
-
 <pre class="code ruby"><code class="ruby"><span class='kw'>class</span> <span class='const'><span class='object_link'><a href="Components.html" title="Components (module)">Components</a></span></span><span class='op'>::</span><span class='const'>Orders</span><span class='op'>::</span><span class='const'>List</span> <span class='op'>&lt;</span> <span class='const'><span class='object_link'><a href="Compony.html" title="Compony (module)">Compony</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="Compony/Components.html" title="Compony::Components (module)">Components</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="Compony/Components/List.html" title="Compony::Components::List (class)">List</a></span></span>
   <span class='id identifier rubyid_setup'>setup</span> <span class='kw'>do</span>
     <span class='id identifier rubyid_columns'>columns</span> <span class='symbol'>:number</span><span class='comma'>,</span> <span class='symbol'>:customer</span><span class='comma'>,</span> <span class='label'>as_title:</span> <span class='kw'>true</span>
@@ -108,12 +110,11 @@
   <span class='kw'>end</span>
 <span class='kw'>end</span>
 </code></pre>
-
-<h2 id="filtering--sorting-ransack">Filtering &amp; sorting (Ransack)</h2>
-
-<p>Requires the <code>ransack</code> gem in the host app. Compony allowlists the searchable attributes based on the current user’s <code>:read</code> permission; associations and scopes must be allowlisted by the app. Setup: <a href="/doc/integrations_md.html#ransack">integrations.md § Ransack</a>.</p>
-
-<table role="table">
+<h2 id="Filtering___sorting__Ransack_">Filtering &amp; sorting (Ransack)</h2>
+<p>Requires the <code>ransack</code> gem in the host app. Compony allowlists the searchable attributes based
+on the current user's <code>:read</code> permission; associations and scopes must be allowlisted by the
+app. Setup: <a href="/doc/integrations.md#ransack">integrations.md § Ransack</a>.</p>
+<table>
 <thead>
 <tr>
 <th>Method</th>
@@ -124,7 +125,9 @@
 <tbody>
 <tr>
 <td><code>filter</code></td>
-<td><code>filter(:name, label: nil) { |f| ... }</code></td>
+<td>`filter(:name, label: nil) { \</td>
+<td>f\</td>
+<td>... }`</td>
 <td>Add a filter. No block → field filter or a Ransack predicate string (e.g. <code>:id_eq</code>). Block gets the Ransack search form and renders label + input.</td>
 </tr>
 <tr>
@@ -144,12 +147,11 @@
 </tr>
 <tr>
 <td><code>default_sorting</code></td>
-<td><code>default_sorting(&#39;id desc&#39;)</code></td>
+<td><code>default_sorting('id desc')</code></td>
 <td>Default Ransack sort applied when none chosen.</td>
 </tr>
 </tbody>
 </table>
-
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_setup'>setup</span> <span class='kw'>do</span>
   <span class='id identifier rubyid_filters'>filters</span> <span class='symbol'>:number</span><span class='comma'>,</span> <span class='symbol'>:status</span>
   <span class='id identifier rubyid_filter'>filter</span> <span class='symbol'>:overdue</span><span class='comma'>,</span> <span class='label'>label:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>Overdue</span><span class='tstring_end'>&#39;</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_f'>f</span><span class='op'>|</span>
@@ -159,11 +161,9 @@
   <span class='id identifier rubyid_default_sorting'>default_sorting</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>created_at desc</span><span class='tstring_end'>&#39;</span></span>
 <span class='kw'>end</span>
 </code></pre>
-
-<h2 id="per-row-intents">Per-row intents</h2>
-
-<p><code>row_intents</code> opens the <a href="/doc/guide/intents_md.html#exposed-intents">intent management DSL</a> (<code>add</code>/<code>remove</code>, <code>before:</code>) applied to each row’s record:</p>
-
+<h2 id="Per_row_intents">Per-row intents</h2>
+<p><code>row_intents</code> opens the <a href="/doc/guide/intents.md#exposed-intents">intent management DSL</a>
+(<code>add</code>/<code>remove</code>, <code>before:</code>) applied to each row's record:</p>
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_setup'>setup</span> <span class='kw'>do</span>
   <span class='id identifier rubyid_row_intents'>row_intents</span> <span class='kw'>do</span>
     <span class='id identifier rubyid_remove'>remove</span> <span class='symbol'>:destroy</span>
@@ -171,12 +171,10 @@
   <span class='kw'>end</span>
 <span class='kw'>end</span>
 </code></pre>
-
-<h2 id="toggles-paging-styling">Toggles, paging, styling</h2>
-
-<p>All have matching constructor kwargs so a nesting parent can override per render (<code>render_sub_comp(:list, coll, skip_pagination: true, skip_columns: [:order])</code>).</p>
-
-<table role="table">
+<h2 id="Toggles__paging__styling">Toggles, paging, styling</h2>
+<p>All have matching constructor kwargs so a nesting parent can override per render
+(<code>render_sub_comp(:list, coll, skip_pagination: true, skip_columns: [:order])</code>).</p>
+<table>
 <thead>
 <tr>
 <th>DSL</th>
@@ -212,13 +210,13 @@
 </tr>
 </tbody>
 </table>
-
-<p>Constructor <code>skip_*</code> kwargs: <code>skip_pagination</code>, <code>skip_filtering</code>, <code>skip_sorting</code>, <code>skip_sorting_in_filter</code>, <code>skip_sorting_links</code>, <code>skip_columns:</code>, <code>skip_row_intents:</code>, <code>skip_filters:</code>, <code>results_per_page:</code>, <code>default_sorting:</code>.</p>
-
-<h2 id="customizing-rendering">Customizing rendering</h2>
-
-<p><code>List</code> exposes named <code>content</code> blocks (<code>:data</code>, <code>:filter</code>, <code>:pagination</code>, <code>:sorting_links</code>,…) that you override — almost always once, in an app <code>BaseComponents::List</code>, to fit your UI framework, then inherited everywhere:</p>
-
+<p>Constructor <code>skip_*</code> kwargs: <code>skip_pagination</code>, <code>skip_filtering</code>, <code>skip_sorting</code>,
+<code>skip_sorting_in_filter</code>, <code>skip_sorting_links</code>, <code>skip_columns:</code>, <code>skip_row_intents:</code>,
+<code>skip_filters:</code>, <code>results_per_page:</code>, <code>default_sorting:</code>.</p>
+<h2 id="Customizing_rendering">Customizing rendering</h2>
+<p><code>List</code> exposes named <code>content</code> blocks (<code>:data</code>, <code>:filter</code>, <code>:pagination</code>, <code>:sorting_links</code>,
+…) that you override — almost always once, in an app <code>BaseComponents::List</code>, to fit your UI
+framework, then inherited everywhere:</p>
 <pre class="code ruby"><code class="ruby"><span class='kw'>module</span> <span class='const'>BaseComponents</span>
   <span class='kw'>class</span> <span class='const'>List</span> <span class='op'>&lt;</span> <span class='const'><span class='object_link'><a href="Compony.html" title="Compony (module)">Compony</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="Compony/Components.html" title="Compony::Components (module)">Components</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="Compony/Components/List.html" title="Compony::Components::List (class)">List</a></span></span>
     <span class='id identifier rubyid_setup'>setup</span> <span class='kw'>do</span>
@@ -233,21 +231,18 @@
   <span class='kw'>end</span>
 <span class='kw'>end</span>
 </code></pre>
-
-<p>Embedding a child list inside a Show, dropping the FK column and preserving the active tab across filter submits:</p>
-
+<p>Embedding a child list inside a Show, dropping the FK column and preserving the active tab
+across filter submits:</p>
 <pre class="code ruby"><code class="ruby"><span class='id identifier rubyid_concat'>concat</span> <span class='id identifier rubyid_render_sub_comp'>render_sub_comp</span><span class='lparen'>(</span><span class='symbol'>:list</span><span class='comma'>,</span> <span class='ivar'>@data</span><span class='period'>.</span><span class='id identifier rubyid_line_items'>line_items</span><span class='comma'>,</span>
                        <span class='label'>skip_columns:</span> <span class='lbracket'>[</span><span class='symbol'>:order</span><span class='rbracket'>]</span><span class='comma'>,</span>
                        <span class='label'>params_in_filter:</span> <span class='lbracket'>[</span><span class='id identifier rubyid_param_name'>param_name</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>tab</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span><span class='rbracket'>]</span><span class='rparen'>)</span>
 </code></pre>
-
-<p>See <a href="../patterns_md.html#4-list-customization">Real-world patterns</a> for the recurring app setup.</p>
-</div></div>
+<p>See <a href="../patterns.md#4-list-customization">Real-world patterns</a> for the recurring app setup.</p></div></div>
 
       <div id="footer">
-  Generated on Wed Nov 25 14:15:34 2026 by
+  Generated on Tue Dec 15 12:23:15 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.34 (ruby-3.4.9).
+  0.9.47 (ruby-4.0.10).
 </div>
 
     </div>

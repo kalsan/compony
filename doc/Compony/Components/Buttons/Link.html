@@ -6,13 +6,13 @@
 <title>
   Class: Compony::Components::Buttons::Link
   
-    &mdash; Documentation by YARD 0.9.34
+    &mdash; Documentation by YARD 0.9.47
   
 </title>
 
-  <link rel="stylesheet" href="../../../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../../../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../../../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../../../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Compony::Components::Buttons::Link";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../../../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -96,7 +98,8 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>lib/compony/components/buttons/link.rb</dd>
+    <dd>lib/compony/components/buttons/link.rb
+</dd>
   </dl>
   
 </div>
@@ -126,9 +129,9 @@
         <dt id="NO_HREF-constant" class="">NO_HREF =
           <div class="docstring">
   <div class="discussion">
-    
-<p>Legacy value of <code>@href</code> when no <code>href</code> was given. <span class='object_link'><a href="#link_or_button-instance_method" title="Compony::Components::Buttons::Link#link_or_button (method)">#link_or_button</a></span> renders an <code>&lt;a&gt;</code> without <code>href</code> in this case. The value only remains so that button styles that still call <code>link_to(@href, ...)</code> themselves keep their former markup until they render through <span class='object_link'><a href="#link_or_button-instance_method" title="Compony::Components::Buttons::Link#link_or_button (method)">#link_or_button</a></span>. A <code>javascript:</code> URL violates any Content Security Policy that does not allow inline scripts.</p>
-
+    <p>Legacy value of <code>@href</code> when no <code>href</code> was given. <span class='object_link'><a href="#link_or_button-instance_method" title="Compony::Components::Buttons::Link#link_or_button (method)">#link_or_button</a></span> renders an <code>&lt;a&gt;</code> without <code>href</code> in this case. The value only
+remains so that button styles that still call <code>link_to(@href, ...)</code> themselves keep their former markup until they render
+through <span class='object_link'><a href="#link_or_button-instance_method" title="Compony::Components::Buttons::Link#link_or_button (method)">#link_or_button</a></span>. A <code>javascript:</code> URL violates any Content Security Policy that does not allow inline scripts.</p>
 
   </div>
 </div>
@@ -178,9 +181,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Renders the HTML element of this button: - a <code>&lt;button&gt;</code> of the given type if <code>type:</code> was given (e.g. <code>:submit</code> for a form’s submit button), - an <code>&lt;a&gt;</code> without <code>href</code> if no <code>href</code> was given (clicking it does nothing, and it needs no JavaScript), - a regular link otherwise.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Renders the HTML element of this button: - a <code>&lt;button&gt;</code> of the given type if <code>type:</code> was given (e.g. <code>:submit</code> for a form's submit button), - an <code>&lt;a&gt;</code> without <code>href</code> if no <code>href</code> was given (clicking it does nothing, and it needs no JavaScript), - a regular link otherwise.</p></div></span>
   
 </li>
 
@@ -230,9 +231,11 @@
 
       
     </ul>
+    
   
 
 
+  
   
   
   
@@ -266,9 +269,13 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Renders the HTML element of this button: - a <code>&lt;button&gt;</code> of the given type if <code>type:</code> was given (e.g. <code>:submit</code> for a form’s submit button), - an <code>&lt;a&gt;</code> without <code>href</code> if no <code>href</code> was given (clicking it does nothing, and it needs no JavaScript), - a regular link otherwise. Button styles that override <code>content</code> must render through this method rather than calling <code>link_to(@href, ...)</code> themselves.</p>
-
+    <p>Renders the HTML element of this button:</p>
+<ul>
+<li>a <code>&lt;button&gt;</code> of the given type if <code>type:</code> was given (e.g. <code>:submit</code> for a form's submit button),</li>
+<li>an <code>&lt;a&gt;</code> without <code>href</code> if no <code>href</code> was given (clicking it does nothing, and it needs no JavaScript),</li>
+<li>a regular link otherwise.
+Button styles that override <code>content</code> must render through this method rather than calling <code>link_to(@href, ...)</code> themselves.</li>
+</ul>
 
   </div>
 </div>
@@ -288,9 +295,7 @@
       
       
         &mdash;
-        <div class='inline'>
-<p>Content of the element, defaults to the label. To pass markup, use e.g. <code>capture { span &#39;x&#39; }</code>.</p>
-</div>
+        <div class='inline'><p>Content of the element, defaults to the label. To pass markup, use e.g. <code>capture { span 'x' }</code>.</p></div>
       
     </li>
   
@@ -306,9 +311,7 @@
       
       
         &mdash;
-        <div class='inline'>
-<p>HTML attributes of the element, defaults to the button’s options left after <code>prepare_opts!</code>.</p>
-</div>
+        <div class='inline'><p>HTML attributes of the element, defaults to the button's options left after <code>prepare_opts!</code>.</p></div>
       
     </li>
   
@@ -465,9 +468,9 @@
 </div>
 
       <div id="footer">
-  Generated on Wed Nov 25 14:15:37 2026 by
+  Generated on Tue Dec 15 12:23:16 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.34 (ruby-3.4.9).
+  0.9.47 (ruby-4.0.10).
 </div>
 
     </div>

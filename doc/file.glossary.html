@@ -6,13 +6,13 @@
 <title>
   File: glossary
   
-    &mdash; Documentation by YARD 0.9.34
+    &mdash; Documentation by YARD 0.9.47
   
 </title>
 
-  <link rel="stylesheet" href="css/style.css" type="text/css" />
+  <link rel="stylesheet" href="css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="css/common.css" type="text/css" />
+  <link rel="stylesheet" href="css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "glossary";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="file_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -57,14 +59,10 @@
         <div class="clear"></div>
       </div>
 
-      <div id="content"><div id='filecontents'>
-<p><a href="/README_md.html#guide--documentation">Back to the guide</a></p>
-
-<h1 id="glossary">Glossary</h1>
-
+      <div id="content"><div id='filecontents'><p><a href="/README.md#guide--documentation">Back to the guide</a></p>
+<h1 id="Glossary">Glossary</h1>
 <p>One-line definitions of Compony vocabulary. Deeper treatment is linked.</p>
-
-<table role="table">
+<table>
 <thead>
 <tr>
 <th>Term</th>
@@ -74,19 +72,19 @@
 <tbody>
 <tr>
 <td><strong>Component</strong></td>
-<td>A Ruby class (<code>Components::Family::Name</code>) bundling a route, controller action and view. See <a href="/doc/guide/basic_component_md.html">basic_component.md</a>.</td>
+<td>A Ruby class (<code>Components::Family::Name</code>) bundling a route, controller action and view. See <a href="/doc/guide/basic_component.md">basic_component.md</a>.</td>
 </tr>
 <tr>
 <td><strong>Family</strong></td>
-<td>The plural namespace grouping a model’s components, analogous to a Rails controller (<code>Users</code>).</td>
+<td>The plural namespace grouping a model's components, analogous to a Rails controller (<code>Users</code>).</td>
 </tr>
 <tr>
 <td><strong>Comp name</strong></td>
-<td>The component’s own name, analogous to a Rails action (<code>show</code>).</td>
+<td>The component's own name, analogous to a Rails action (<code>show</code>).</td>
 </tr>
 <tr>
 <td><strong><code>setup</code></strong></td>
-<td>Class-level block holding nearly all component config; parent’s runs before child’s.</td>
+<td>Class-level block holding nearly all component config; parent's runs before child's.</td>
 </tr>
 <tr>
 <td><strong>Content block</strong></td>
@@ -98,7 +96,7 @@
 </tr>
 <tr>
 <td><strong>Standalone</strong></td>
-<td>A <code>standalone</code> config that makes Compony emit a Rails route for the component. See <a href="/doc/guide/standalone_md.html">standalone.md</a>.</td>
+<td>A <code>standalone</code> config that makes Compony emit a Rails route for the component. See <a href="/doc/guide/standalone.md">standalone.md</a>.</td>
 </tr>
 <tr>
 <td><strong>Standalone name</strong></td>
@@ -118,7 +116,7 @@
 </tr>
 <tr>
 <td><strong>Resourceful</strong></td>
-<td>A component that auto-loads a record/relation into <code>@data</code> (mixin or pre-built parent). See <a href="/doc/guide/resourceful_md.html">resourceful.md</a>.</td>
+<td>A component that auto-loads a record/relation into <code>@data</code> (mixin or pre-built parent). See <a href="/doc/guide/resourceful.md">resourceful.md</a>.</td>
 </tr>
 <tr>
 <td><strong><code>@data</code></strong></td>
@@ -134,7 +132,7 @@
 </tr>
 <tr>
 <td><strong>Intent</strong></td>
-<td>A gateway object to a target component carrying context (model, path, feasibility, label). See <a href="/doc/guide/intents_md.html">intents.md</a>.</td>
+<td>A gateway object to a target component carrying context (model, path, feasibility, label). See <a href="/doc/guide/intents.md">intents.md</a>.</td>
 </tr>
 <tr>
 <td><strong>Exposed intent</strong></td>
@@ -162,7 +160,7 @@
 </tr>
 <tr>
 <td><strong>RequestContext</strong></td>
-<td>Dslblend object content blocks run in: providers are the component, controller, helpers. See <a href="/doc/guide/internal_datastructures_md.html">internal_datastructures.md</a>.</td>
+<td>Dslblend object content blocks run in: providers are the component, controller, helpers. See <a href="/doc/guide/internal_datastructures.md">internal_datastructures.md</a>.</td>
 </tr>
 <tr>
 <td><strong>Backfire</strong></td>
@@ -174,7 +172,7 @@
 </tr>
 <tr>
 <td><strong>Feasibility</strong></td>
-<td>Framework where model <code>prevent</code> blocks disable buttons/links to an action with a reason. See <a href="/doc/guide/feasibility_md.html">feasibility.md</a>.</td>
+<td>Framework where model <code>prevent</code> blocks disable buttons/links to an action with a reason. See <a href="/doc/guide/feasibility.md">feasibility.md</a>.</td>
 </tr>
 <tr>
 <td><strong><code>prevent</code></strong></td>
@@ -182,15 +180,15 @@
 </tr>
 <tr>
 <td><strong>Field</strong></td>
-<td>A model-level declaration (<code>field :name, :type</code>) of a UI-relevant attribute and its formatting. See <a href="/doc/guide/model_fields_md.html">model_fields.md</a>.</td>
+<td>A model-level declaration (<code>field :name, :type</code>) of a UI-relevant attribute and its formatting. See <a href="/doc/guide/model_fields.md">model_fields.md</a>.</td>
 </tr>
 <tr>
 <td><strong>Ownership / <code>owned_by</code></strong></td>
-<td>Declares a model conceptually part of another, adjusting redirects/top actions. See <a href="/doc/guide/ownership_md.html">ownership.md</a>.</td>
+<td>Declares a model conceptually part of another, adjusting redirects/top actions. See <a href="/doc/guide/ownership.md">ownership.md</a>.</td>
 </tr>
 <tr>
 <td><strong>Virtual model</strong></td>
-<td>A non-persistent ActiveType-backed model usable as a form target. See <a href="/doc/guide/virtual_models_md.html">virtual_models.md</a>.</td>
+<td>A non-persistent ActiveType-backed model usable as a form target. See <a href="/doc/guide/virtual_models.md">virtual_models.md</a>.</td>
 </tr>
 <tr>
 <td><strong>Dyny</strong></td>
@@ -198,18 +196,16 @@
 </tr>
 <tr>
 <td><strong>Abstract component</strong></td>
-<td>A component never routed directly, only inherited from (e.g. an app’s <code>BaseComponents::*</code>).</td>
+<td>A component never routed directly, only inherited from (e.g. an app's <code>BaseComponents::*</code>).</td>
 </tr>
 </tbody>
 </table>
-
-<p><a href="/README_md.html#guide--documentation">Guide index</a></p>
-</div></div>
+<p><a href="/README.md#guide--documentation">Guide index</a></p></div></div>
 
       <div id="footer">
-  Generated on Wed Nov 25 14:15:35 2026 by
+  Generated on Tue Dec 15 12:23:15 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.34 (ruby-3.4.9).
+  0.9.47 (ruby-4.0.10).
 </div>
 
     </div>

@@ -6,13 +6,13 @@
 <title>
   File: dsl_reference
   
-    &mdash; Documentation by YARD 0.9.34
+    &mdash; Documentation by YARD 0.9.47
   
 </title>
 
-  <link rel="stylesheet" href="css/style.css" type="text/css" />
+  <link rel="stylesheet" href="css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="css/common.css" type="text/css" />
+  <link rel="stylesheet" href="css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "dsl_reference";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="file_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -57,33 +59,24 @@
         <div class="clear"></div>
       </div>
 
-      <div id="content"><div id='filecontents'>
-<p><a href="/README_md.html#guide--documentation">Back to the guide</a></p>
-
-<h1 id="dsl-reference">DSL reference</h1>
-
-<p>Flat lookup of every Compony DSL method, its calling context, signature, and a one-line description. This page is generated from <code># DSL method</code> markers in the source — when in doubt the Ruby source under <code>lib/compony/</code> is authoritative. “Context” says where the call is legal.</p>
-
+      <div id="content"><div id='filecontents'><p><a href="/README.md#guide--documentation">Back to the guide</a></p>
+<h1 id="DSL_reference">DSL reference</h1>
+<p>Flat lookup of every Compony DSL method, its calling context, signature, and a one-line
+description. This page is generated from <code># DSL method</code> markers in the source — when in
+doubt the Ruby source under <code>lib/compony/</code> is authoritative. &quot;Context&quot; says where the call
+is legal.</p>
 <p>Contexts:</p>
-<ul><li>
-<p><strong>class</strong> — directly in the component class body.</p>
-</li><li>
-<p><strong>setup</strong> — inside <code>setup do ... end</code>.</p>
-</li><li>
-<p><strong>standalone</strong> — inside <code>standalone do ... end</code>.</p>
-</li><li>
-<p><strong>verb</strong> — inside <code>verb :x do ... end</code>.</p>
-</li><li>
-<p><strong>form_fields</strong> — inside a Form component’s <code>form_fields do ... end</code>.</p>
-</li><li>
-<p><strong>content</strong> — inside a <code>content do ... end</code> block (a RequestContext).</p>
-</li><li>
-<p><strong>model</strong> — in an <code>ActiveRecord</code>/model class that <code>include</code>s the model mixin.</p>
-</li></ul>
-
-<h2 id="component-definition">Component definition</h2>
-
-<table role="table">
+<ul>
+<li><strong>class</strong> — directly in the component class body.</li>
+<li><strong>setup</strong> — inside <code>setup do ... end</code>.</li>
+<li><strong>standalone</strong> — inside <code>standalone do ... end</code>.</li>
+<li><strong>verb</strong> — inside <code>verb :x do ... end</code>.</li>
+<li><strong>form_fields</strong> — inside a Form component's <code>form_fields do ... end</code>.</li>
+<li><strong>content</strong> — inside a <code>content do ... end</code> block (a RequestContext).</li>
+<li><strong>model</strong> — in an <code>ActiveRecord</code>/model class that <code>include</code>s the model mixin.</li>
+</ul>
+<h2 id="Component_definition">Component definition</h2>
+<table>
 <thead>
 <tr>
 <th>Method</th>
@@ -102,13 +95,15 @@
 <tr>
 <td><code>label</code></td>
 <td>setup</td>
-<td><code>label(:short/:long/:all) { |model| ... }</code></td>
+<td>`label(:short/:long/:all) { \</td>
+<td>model\</td>
+<td>... }`</td>
 <td>Component title + link/button text. Resourceful comps take 1 block arg.</td>
 </tr>
 <tr>
 <td><code>color</code></td>
 <td>setup</td>
-<td><code>color { &#39;#AA0000&#39; }</code></td>
+<td><code>color { '#AA0000' }</code></td>
 <td>Component color (not used by Compony itself).</td>
 </tr>
 <tr>
@@ -121,13 +116,13 @@
 <td><code>content</code></td>
 <td>setup</td>
 <td><code>content(name = :main, before: nil, hidden: false) { block }</code></td>
-<td>Define/replace a named view block (Dyny). <code>hidden: true</code> = don’t auto-render. Non-obvious use: hidden <code>:main</code> + <code>:wrapper</code> chrome → <a href="/doc/guide/patterns_md.html#1-the-app-base-component-layer">patterns §1</a>.</td>
+<td>Define/replace a named view block (Dyny). <code>hidden: true</code> = don't auto-render. Non-obvious use: hidden <code>:main</code> + <code>:wrapper</code> chrome → <a href="/doc/guide/patterns.md#1-the-app-base-component-layer">patterns §1</a>.</td>
 </tr>
 <tr>
 <td><code>content</code></td>
 <td>content</td>
 <td><code>content(:name)</code></td>
-<td>Render another content block of the <em>same</em> component (nesting). <a href="/doc/guide/patterns_md.html#1-the-app-base-component-layer">patterns §1</a>.</td>
+<td>Render another content block of the <em>same</em> component (nesting). <a href="/doc/guide/patterns.md#1-the-app-base-component-layer">patterns §1</a>.</td>
 </tr>
 <tr>
 <td><code>remove_content</code></td>
@@ -145,26 +140,26 @@
 <td><code>before_render</code></td>
 <td>setup</td>
 <td><code>before_render(name = :main, before: nil) { block }</code></td>
-<td>Pre-content hook. If it sets a response body (e.g. redirect), content is skipped. Non-obvious uses: verb-independent guard → <a href="/doc/guide/patterns_md.html#8-lifecycle-hooks-for-derived-data">patterns §8</a>; wizard step nav → <a href="/doc/guide/patterns_md.html#16-multi-step-wizard-across-components">patterns §16</a>.</td>
+<td>Pre-content hook. If it sets a response body (e.g. redirect), content is skipped. Non-obvious uses: verb-independent guard → <a href="/doc/guide/patterns.md#8-lifecycle-hooks-for-derived-data">patterns §8</a>; wizard step nav → <a href="/doc/guide/patterns.md#16-multi-step-wizard-across-components">patterns §16</a>.</td>
 </tr>
 <tr>
 <td><code>exposed_intents</code></td>
 <td>setup</td>
 <td><code>exposed_intents { add ...; remove ... }</code></td>
-<td>Declare intents the layout/parent renders. See <code>add</code>/<code>remove</code>, and the toolbar pattern → <a href="/doc/guide/patterns_md.html#9-exposed-intents-as-the-action-toolbar">patterns §9</a>.</td>
+<td>Declare intents the layout/parent renders. See <code>add</code>/<code>remove</code>, and the toolbar pattern → <a href="/doc/guide/patterns.md#9-exposed-intents-as-the-action-toolbar">patterns §9</a>.</td>
 </tr>
 <tr>
 <td><code>path</code></td>
 <td>setup</td>
-<td><code>path { |model, *args, standalone_name:, **kw| ... }</code></td>
-<td>Override path generation for this component (advanced). Runs outside the request context — build URLs via <code>Rails.application.routes.url_helpers</code>. Non-obvious use: mint a signed token into the URL → <a href="/doc/guide/patterns_md.html#18-signed-token-capability-links-auth-less-onboarding--magic-links">patterns §18</a>; see also <a href="/doc/guide/standalone_md.html#customizing-path-generation">standalone.md</a>.</td>
+<td>`path { \</td>
+<td>model, *args, standalone_name:, **kw\</td>
+<td>... }`</td>
+<td>Override path generation for this component (advanced). Runs outside the request context — build URLs via <code>Rails.application.routes.url_helpers</code>. Non-obvious use: mint a signed token into the URL → <a href="/doc/guide/patterns.md#18-signed-token-capability-links-auth-less-onboarding--magic-links">patterns §18</a>; see also <a href="/doc/guide/standalone.md#customizing-path-generation">standalone.md</a>.</td>
 </tr>
 </tbody>
 </table>
-
 <p><code>exposed_intents</code> DSL (inside its block):</p>
-
-<table role="table">
+<table>
 <thead>
 <tr>
 <th>Method</th>
@@ -185,10 +180,8 @@
 </tr>
 </tbody>
 </table>
-
-<h2 id="standalone-routing">Standalone (routing)</h2>
-
-<table role="table">
+<h2 id="Standalone__routing_">Standalone (routing)</h2>
+<table>
 <thead>
 <tr>
 <th>Method</th>
@@ -202,7 +195,7 @@
 <td><code>standalone</code></td>
 <td>setup</td>
 <td><code>standalone(name = nil, path:, constraints: nil, scope: nil, scope_args: {}) { ... }</code></td>
-<td>Generate a Rails route. Non-obvious use: a <em>named</em> extra <code>standalone</code> for an ajax companion endpoint of the same screen → <a href="/doc/guide/patterns_md.html#17-inline-patch-without-a-form-reorder--quick-toggle">patterns §17</a>.</td>
+<td>Generate a Rails route. Non-obvious use: a <em>named</em> extra <code>standalone</code> for an ajax companion endpoint of the same screen → <a href="/doc/guide/patterns.md#17-inline-patch-without-a-form-reorder--quick-toggle">patterns §17</a>.</td>
 </tr>
 <tr>
 <td><code>verb</code></td>
@@ -214,40 +207,38 @@
 <td><code>skip_authentication!</code></td>
 <td>standalone</td>
 <td><code>skip_authentication!</code></td>
-<td>Disable app authentication for this standalone (still need <code>authorize</code>). Non-obvious use: token-gated auth-less links → <a href="/doc/guide/patterns_md.html#18-signed-token-capability-links-auth-less-onboarding--magic-links">patterns §18</a>.</td>
+<td>Disable app authentication for this standalone (still need <code>authorize</code>). Non-obvious use: token-gated auth-less links → <a href="/doc/guide/patterns.md#18-signed-token-capability-links-auth-less-onboarding--magic-links">patterns §18</a>.</td>
 </tr>
 <tr>
 <td><code>skip_forgery_protection!</code></td>
 <td>standalone</td>
 <td><code>skip_forgery_protection!</code></td>
-<td>Disable CSRF for this standalone’s action. Non-obvious use: inbound webhooks → <a href="/doc/guide/patterns_md.html#13-public-endpoints--webhooks">patterns §13</a>.</td>
+<td>Disable CSRF for this standalone's action. Non-obvious use: inbound webhooks → <a href="/doc/guide/patterns.md#13-public-endpoints--webhooks">patterns §13</a>.</td>
 </tr>
 <tr>
 <td><code>layout</code></td>
 <td>standalone</td>
-<td><code>layout(&#39;layouts/backend&#39;)</code></td>
-<td>Rails layout for this standalone. Defaults to <code>layouts/application</code>. Centralize in the base layer → <a href="/doc/guide/patterns_md.html#1-the-app-base-component-layer">patterns §1</a>.</td>
+<td><code>layout('layouts/backend')</code></td>
+<td>Rails layout for this standalone. Defaults to <code>layouts/application</code>. Centralize in the base layer → <a href="/doc/guide/patterns.md#1-the-app-base-component-layer">patterns §1</a>.</td>
 </tr>
 <tr>
 <td><code>authorize</code></td>
 <td>verb</td>
 <td><code>authorize { can?(:read, @data) }</code></td>
-<td><strong>Mandatory.</strong> Truthy = access; falsy → <code>CanCan::AccessDenied</code>. Non-obvious use: validate a signed token → <a href="/doc/guide/patterns_md.html#18-signed-token-capability-links-auth-less-onboarding--magic-links">patterns §18</a>.</td>
+<td><strong>Mandatory.</strong> Truthy = access; falsy → <code>CanCan::AccessDenied</code>. Non-obvious use: validate a signed token → <a href="/doc/guide/patterns.md#18-signed-token-capability-links-auth-less-onboarding--magic-links">patterns §18</a>.</td>
 </tr>
 <tr>
 <td><code>respond</code></td>
 <td>verb</td>
 <td><code>respond(format = nil) { ... }</code></td>
-<td>Override the controller response (e.g. send_data, render json, redirect). Overriding <code>nil</code> format <strong>skips <code>authorize</code></strong> — re-check yourself. Non-obvious uses: CSV/PDF export → <a href="/doc/guide/patterns_md.html#10-csv--pdf-via-respond-format">patterns §10</a>; ajax-only PATCH → <a href="/doc/guide/patterns_md.html#17-inline-patch-without-a-form-reorder--quick-toggle">patterns §17</a>.</td>
+<td>Override the controller response (e.g. send_data, render json, redirect). Overriding <code>nil</code> format <strong>skips <code>authorize</code></strong> — re-check yourself. Non-obvious uses: CSV/PDF export → <a href="/doc/guide/patterns.md#10-csv--pdf-via-respond-format">patterns §10</a>; ajax-only PATCH → <a href="/doc/guide/patterns.md#17-inline-patch-without-a-form-reorder--quick-toggle">patterns §17</a>.</td>
 </tr>
 </tbody>
 </table>
-
-<h2 id="resourceful-lifecycle-hooks">Resourceful lifecycle hooks</h2>
-
-<p>Available in <strong>setup</strong> (global, all verbs) on resourceful components; the same names also work inside a <strong>verb</strong> block to override for one path+verb.</p>
-
-<table role="table">
+<h2 id="Resourceful_lifecycle_hooks">Resourceful lifecycle hooks</h2>
+<p>Available in <strong>setup</strong> (global, all verbs) on resourceful components; the same names also
+work inside a <strong>verb</strong> block to override for one path+verb.</p>
+<table>
 <thead>
 <tr>
 <th>Method</th>
@@ -259,12 +250,12 @@
 <tr>
 <td><code>data_class</code></td>
 <td><code>data_class(NewClass = nil)</code></td>
-<td>Set/get the model class. Defaults to family name singularized+constantized. Non-obvious use: point at a <code>VirtualModel</code> → <a href="/doc/guide/patterns_md.html#12-virtual-model-for-non-persistent--upload-forms">patterns §12</a>.</td>
+<td>Set/get the model class. Defaults to family name singularized+constantized. Non-obvious use: point at a <code>VirtualModel</code> → <a href="/doc/guide/patterns.md#12-virtual-model-for-non-persistent--upload-forms">patterns §12</a>.</td>
 </tr>
 <tr>
 <td><code>load_data</code></td>
 <td><code>load_data { @data = ... }</code></td>
-<td>Override record loading. Default: <code>data_class.find(params[:id])</code>. Runs before <code>authorize</code>. Non-obvious uses: Index scope → <a href="/doc/guide/patterns_md.html#3-index--load_data-scope--nested-list">patterns §3</a>; load+dup for clone → <a href="/doc/guide/patterns_md.html#11-non-crud-job-dispatch-toggles-clone">patterns §11</a>.</td>
+<td>Override record loading. Default: <code>data_class.find(params[:id])</code>. Runs before <code>authorize</code>. Non-obvious uses: Index scope → <a href="/doc/guide/patterns.md#3-index--load_data-scope--nested-list">patterns §3</a>; load+dup for clone → <a href="/doc/guide/patterns.md#11-non-crud-job-dispatch-toggles-clone">patterns §11</a>.</td>
 </tr>
 <tr>
 <td><code>after_load_data</code></td>
@@ -279,21 +270,18 @@
 <tr>
 <td><code>after_assign_attributes</code></td>
 <td><code>after_assign_attributes { ... }</code></td>
-<td>After <code>assign_attributes</code>, before <code>store_data</code>. Prefill/derive fields here → <a href="/doc/guide/patterns_md.html#8-lifecycle-hooks-for-derived-data">patterns §8</a>; seed from a token → <a href="/doc/guide/patterns_md.html#18-signed-token-capability-links-auth-less-onboarding--magic-links">patterns §18</a>.</td>
+<td>After <code>assign_attributes</code>, before <code>store_data</code>. Prefill/derive fields here → <a href="/doc/guide/patterns.md#8-lifecycle-hooks-for-derived-data">patterns §8</a>; seed from a token → <a href="/doc/guide/patterns.md#18-signed-token-capability-links-auth-less-onboarding--magic-links">patterns §18</a>.</td>
 </tr>
 <tr>
 <td><code>store_data</code></td>
 <td><code>store_data { @data.save }</code></td>
-<td>Persist <code>@data</code>. Override for virtual models / uploads → <a href="/doc/guide/patterns_md.html#12-virtual-model-for-non-persistent--upload-forms">patterns §12</a>, or to enqueue work / multi-record txn → <a href="/doc/guide/patterns_md.html#11-non-crud-job-dispatch-toggles-clone">patterns §11</a>.</td>
+<td>Persist <code>@data</code>. Override for virtual models / uploads → <a href="/doc/guide/patterns.md#12-virtual-model-for-non-persistent--upload-forms">patterns §12</a>, or to enqueue work / multi-record txn → <a href="/doc/guide/patterns.md#11-non-crud-job-dispatch-toggles-clone">patterns §11</a>.</td>
 </tr>
 </tbody>
 </table>
-
-<h2 id="form-component-dsl">Form component DSL</h2>
-
+<h2 id="Form_component_DSL">Form component DSL</h2>
 <p><code>class Components::X::Form &lt; Compony::Components::Form</code></p>
-
-<table role="table">
+<table>
 <thead>
 <tr>
 <th>Method</th>
@@ -355,7 +343,7 @@
 <td><code>schema_line</code></td>
 <td>setup</td>
 <td><code>schema_line { str? :foo }</code></td>
-<td>Add a raw Schemacop3 line (nested attrs, custom shapes) → <a href="/doc/guide/patterns_md.html#5-custom-form--schemacop-kept-in-sync">patterns §5</a>.</td>
+<td>Add a raw Schemacop3 line (nested attrs, custom shapes) → <a href="/doc/guide/patterns.md#5-custom-form--schemacop-kept-in-sync">patterns §5</a>.</td>
 </tr>
 <tr>
 <td><code>schema</code></td>
@@ -379,14 +367,12 @@
 <td><code>skip_autofocus</code></td>
 <td>setup</td>
 <td><code>skip_autofocus</code></td>
-<td>Don’t autofocus the first field.</td>
+<td>Don't autofocus the first field.</td>
 </tr>
 </tbody>
 </table>
-
-<p>WithForm / New / Edit wiring (in the New/Edit component’s <code>setup</code>):</p>
-
-<table role="table">
+<p>WithForm / New / Edit wiring (in the New/Edit component's <code>setup</code>):</p>
+<table>
 <thead>
 <tr>
 <th>Method</th>
@@ -403,17 +389,17 @@
 <tr>
 <td><code>form_comp_class</code></td>
 <td><code>form_comp_class(Components::X::MyForm)</code></td>
-<td>Use a custom Form component instead of <code>Components::&lt;Family&gt;::Form</code>. Non-obvious uses: non-default form → <a href="/doc/guide/patterns_md.html#5-custom-form--schemacop-kept-in-sync">patterns §5</a>; token-gated signup → <a href="/doc/guide/patterns_md.html#18-signed-token-capability-links-auth-less-onboarding--magic-links">patterns §18</a>.</td>
+<td>Use a custom Form component instead of <code>Components::&lt;Family&gt;::Form</code>. Non-obvious uses: non-default form → <a href="/doc/guide/patterns.md#5-custom-form--schemacop-kept-in-sync">patterns §5</a>; token-gated signup → <a href="/doc/guide/patterns.md#18-signed-token-capability-links-auth-less-onboarding--magic-links">patterns §18</a>.</td>
 </tr>
 <tr>
 <td><code>form_cancancan_action</code></td>
 <td><code>form_cancancan_action(:edit)</code></td>
-<td>CanCanCan action used for per-field <code>permitted_attributes</code>. Pass <code>nil</code> to disable per-field auth (e.g. token-gated forms → <a href="/doc/guide/patterns_md.html#18-signed-token-capability-links-auth-less-onboarding--magic-links">patterns §18</a>).</td>
+<td>CanCanCan action used for per-field <code>permitted_attributes</code>. Pass <code>nil</code> to disable per-field auth (e.g. token-gated forms → <a href="/doc/guide/patterns.md#18-signed-token-capability-links-auth-less-onboarding--magic-links">patterns §18</a>).</td>
 </tr>
 <tr>
 <td><code>submit_path</code></td>
 <td><code>submit_path { Compony.path(...) }</code></td>
-<td>Override where the form POSTs/PATCHes to. Non-obvious use: carry a token through submit → <a href="/doc/guide/patterns_md.html#18-signed-token-capability-links-auth-less-onboarding--magic-links">patterns §18</a>.</td>
+<td>Override where the form POSTs/PATCHes to. Non-obvious use: carry a token through submit → <a href="/doc/guide/patterns.md#18-signed-token-capability-links-auth-less-onboarding--magic-links">patterns §18</a>.</td>
 </tr>
 <tr>
 <td><code>on_created</code> / <code>on_updated</code></td>
@@ -428,7 +414,7 @@
 <tr>
 <td><code>on_created_redirect_path</code> / <code>on_updated_redirect_path</code></td>
 <td><code>... { path }</code></td>
-<td>Override the success redirect target. Non-obvious use: chain wizard steps → <a href="/doc/guide/patterns_md.html#16-multi-step-wizard-across-components">patterns §16</a>.</td>
+<td>Override the success redirect target. Non-obvious use: chain wizard steps → <a href="/doc/guide/patterns.md#16-multi-step-wizard-across-components">patterns §16</a>.</td>
 </tr>
 <tr>
 <td><code>on_create_failed_respond</code> / <code>on_update_failed</code></td>
@@ -442,12 +428,9 @@
 </tr>
 </tbody>
 </table>
-
-<h2 id="list--index-component-dsl">List / Index component DSL</h2>
-
+<h2 id="List___Index_component_DSL">List / Index component DSL</h2>
 <p><code>Compony::Components::List</code> (nest in Index or owner Show); <code>Compony::Components::Index</code>.</p>
-
-<table role="table">
+<table>
 <thead>
 <tr>
 <th>Method</th>
@@ -460,7 +443,9 @@
 <tr>
 <td><code>column</code></td>
 <td>setup</td>
-<td><code>column(:name, label: nil, class: nil, link_opts: {}) { |record| ... }</code></td>
+<td>`column(:name, label: nil, class: nil, link_opts: {}) { \</td>
+<td>record\</td>
+<td>... }`</td>
 <td>Add/define a column; block renders the cell.</td>
 </tr>
 <tr>
@@ -472,7 +457,9 @@
 <tr>
 <td><code>filter</code></td>
 <td>setup</td>
-<td><code>filter(:name, label: nil) { |f| ... }</code></td>
+<td>`filter(:name, label: nil) { \</td>
+<td>f\</td>
+<td>... }`</td>
 <td>Add/define a filter; block customizes the input.</td>
 </tr>
 <tr>
@@ -496,14 +483,14 @@
 <tr>
 <td><code>default_sorting</code></td>
 <td>setup</td>
-<td><code>default_sorting(&#39;id desc&#39;)</code></td>
+<td><code>default_sorting('id desc')</code></td>
 <td>Default Ransack sort string.</td>
 </tr>
 <tr>
 <td><code>row_intents</code></td>
 <td>setup</td>
 <td><code>row_intents(**opts) { add/remove }</code></td>
-<td>Per-row action buttons (intent DSL) → <a href="/doc/guide/patterns_md.html#4-list-customization">patterns §4</a>.</td>
+<td>Per-row action buttons (intent DSL) → <a href="/doc/guide/patterns.md#4-list-customization">patterns §4</a>.</td>
 </tr>
 <tr>
 <td><code>pagination</code></td>
@@ -538,7 +525,7 @@
 <tr>
 <td><code>filter_label_class</code> / <code>filter_input_class</code> / <code>filter_select_class</code></td>
 <td>setup</td>
-<td><code>filter_input_class(&#39;...&#39;)</code></td>
+<td><code>filter_input_class('...')</code></td>
 <td>CSS classes for filter form elements.</td>
 </tr>
 <tr>
@@ -549,12 +536,10 @@
 </tr>
 </tbody>
 </table>
-
-<p>Many of these also accept <code>skip_*</code> kwargs on the constructor when the List is nested via <code>render_sub_comp</code> (e.g. <code>render_sub_comp(:list, coll, skip_pagination: true)</code>).</p>
-
-<h2 id="model-mixin-in-your-applicationrecord-models">Model mixin (in your <code>ApplicationRecord</code> models)</h2>
-
-<table role="table">
+<p>Many of these also accept <code>skip_*</code> kwargs on the constructor when the List is nested via
+<code>render_sub_comp</code> (e.g. <code>render_sub_comp(:list, coll, skip_pagination: true)</code>).</p>
+<h2 id="Model_mixin__in_your__ApplicationRecord__models_">Model mixin (in your <code>ApplicationRecord</code> models)</h2>
+<table>
 <thead>
 <tr>
 <th>Method</th>
@@ -573,7 +558,7 @@
 <tr>
 <td><code>prevent</code></td>
 <td>model (class)</td>
-<td><code>prevent(:destroy, &#39;msg&#39;) { condition }</code></td>
+<td><code>prevent(:destroy, 'msg') { condition }</code></td>
 <td>Feasibility: block returns truthy → action prevented (buttons disabled).</td>
 </tr>
 <tr>
@@ -586,7 +571,7 @@
 <td><code>skip_autodetect_feasibilities</code></td>
 <td>model (class)</td>
 <td><code>skip_autodetect_feasibilities</code></td>
-<td>Don’t auto-derive <code>:destroy</code> preventions from <code>dependent:</code> associations.</td>
+<td>Don't auto-derive <code>:destroy</code> preventions from <code>dependent:</code> associations.</td>
 </tr>
 <tr>
 <td><code>feasible?</code></td>
@@ -608,14 +593,11 @@
 </tr>
 </tbody>
 </table>
-
-<p><code>label</code> is not a DSL method but <strong>every Compony model must implement <code>def label</code></strong> (or have a <code>label</code> column) — used for titles and link text.</p>
-
-<h2 id="intent--navigation-helpers">Intent / navigation helpers</h2>
-
-<p>Used from <code>content</code> blocks or controllers — see <a href="/doc/guide/intents_md.html">intents.md</a>.</p>
-
-<table role="table">
+<p><code>label</code> is not a DSL method but <strong>every Compony model must implement <code>def label</code></strong> (or have
+a <code>label</code> column) — used for titles and link text.</p>
+<h2 id="Intent___navigation_helpers">Intent / navigation helpers</h2>
+<p>Used from <code>content</code> blocks or controllers — see <a href="/doc/guide/intents.md">intents.md</a>.</p>
+<table>
 <thead>
 <tr>
 <th>Method</th>
@@ -657,14 +639,12 @@
 </tr>
 </tbody>
 </table>
-
-<p><a href="/README_md.html#guide--documentation">Guide index</a></p>
-</div></div>
+<p><a href="/README.md#guide--documentation">Guide index</a></p></div></div>
 
       <div id="footer">
-  Generated on Wed Nov 25 14:15:35 2026 by
+  Generated on Tue Dec 15 12:23:15 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.34 (ruby-3.4.9).
+  0.9.47 (ruby-4.0.10).
 </div>
 
     </div>

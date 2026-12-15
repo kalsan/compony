@@ -6,13 +6,13 @@
 <title>
   Module: Compony::ModelMixin
   
-    &mdash; Documentation by YARD 0.9.34
+    &mdash; Documentation by YARD 0.9.47
   
 </title>
 
-  <link rel="stylesheet" href="../css/style.css" type="text/css" />
+  <link rel="stylesheet" href="../css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="../css/common.css" type="text/css" />
+  <link rel="stylesheet" href="../css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "Compony::ModelMixin";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="../class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -88,7 +90,8 @@
   
   <dl>
     <dt>Defined in:</dt>
-    <dd>lib/compony/model_mixin.rb</dd>
+    <dd>lib/compony/model_mixin.rb
+</dd>
   </dl>
   
 </div>
@@ -134,9 +137,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Retrieves feasibility for the given instance and returns an array of reasons preventing the feasibility.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Retrieves feasibility for the given instance and returns an array of reasons preventing the feasibility.</p></div></span>
   
 </li>
 
@@ -158,9 +159,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Retrieves feasibility for the given instance, returning a boolean indicating whether the action is feasibly.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Retrieves feasibility for the given instance, returning a boolean indicating whether the action is feasibly.</p></div></span>
   
 </li>
 
@@ -182,9 +181,7 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Calls value_for on the desired field.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Calls value_for on the desired field.</p></div></span>
   
 </li>
 
@@ -206,14 +203,13 @@
   
 
   
-    <span class="summary_desc"><div class='inline'>
-<p>Retrieves feasibility for the given instance and returns a string holding all reasons preventing the feasibility.</p>
-</div></span>
+    <span class="summary_desc"><div class='inline'><p>Retrieves feasibility for the given instance and returns a string holding all reasons preventing the feasibility.</p></div></span>
   
 </li>
 
       
     </ul>
+    
   
 
 
@@ -234,9 +230,8 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Retrieves feasibility for the given instance and returns an array of reasons preventing the feasibility. Returns an empty array if feasible. Conceptually, this is comparable to a model’s <code>errors</code>.</p>
-
+    <p>Retrieves feasibility for the given instance and returns an array of reasons preventing the feasibility. Returns an empty array if feasible.
+Conceptually, this is comparable to a model's <code>errors</code>.</p>
 
   </div>
 </div>
@@ -254,9 +249,7 @@
       
       
         &mdash;
-        <div class='inline'>
-<p>the action that the feasibility should be checked for, e.g. :destroy</p>
-</div>
+        <div class='inline'><p>the action that the feasibility should be checked for, e.g. :destroy</p></div>
       
     </li>
   
@@ -269,14 +262,14 @@
       <pre class="lines">
 
 
-182
-183
-184
-185
-186</pre>
+203
+204
+205
+206
+207</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/compony/model_mixin.rb', line 182</span>
+      <pre class="code"><span class="info file"># File 'lib/compony/model_mixin.rb', line 203</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_feasibility_messages'>feasibility_messages</span><span class='lparen'>(</span><span class='id identifier rubyid_action_name'>action_name</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_action_name'>action_name</span> <span class='op'>=</span> <span class='id identifier rubyid_action_name'>action_name</span><span class='period'>.</span><span class='id identifier rubyid_to_sym'>to_sym</span>
@@ -299,9 +292,10 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Retrieves feasibility for the given instance, returning a boolean indicating whether the action is feasibly. Calling this with an invalid action name will always return true. This also generates appropriate error messages for any reason causing it to return false. Feasilbility is cached, thus the second access will be faster.</p>
-
+    <p>Retrieves feasibility for the given instance, returning a boolean indicating whether the action is feasibly.
+Calling this with an invalid action name will always return true.
+This also generates appropriate error messages for any reason causing it to return false.
+Feasilbility is cached, thus the second access will be faster.</p>
 
   </div>
 </div>
@@ -319,9 +313,7 @@
       
       
         &mdash;
-        <div class='inline'>
-<p>the action that the feasibility should be checked for, e.g. :destroy</p>
-</div>
+        <div class='inline'><p>the action that the feasibility should be checked for, e.g. :destroy</p></div>
       
     </li>
   
@@ -337,9 +329,7 @@
       
       
         &mdash;
-        <div class='inline'>
-<p>whether feasibility should be forcably recomputed even if a cached result is present</p>
-</div>
+        <div class='inline'><p>whether feasibility should be forcably recomputed even if a cached result is present</p></div>
       
     </li>
   
@@ -365,26 +355,26 @@
       <pre class="lines">
 
 
-161
-162
-163
-164
-165
-166
-167
-168
-169
-170
-171
-172
-173
-174
-175
-176
-177</pre>
+182
+183
+184
+185
+186
+187
+188
+189
+190
+191
+192
+193
+194
+195
+196
+197
+198</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/compony/model_mixin.rb', line 161</span>
+      <pre class="code"><span class="info file"># File 'lib/compony/model_mixin.rb', line 182</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_feasible?'>feasible?</span><span class='lparen'>(</span><span class='id identifier rubyid_action_name'>action_name</span><span class='comma'>,</span> <span class='label'>recompute:</span> <span class='kw'>false</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_action_name'>action_name</span> <span class='op'>=</span> <span class='id identifier rubyid_action_name'>action_name</span><span class='period'>.</span><span class='id identifier rubyid_to_sym'>to_sym</span>
@@ -419,9 +409,7 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Calls value_for on the desired field. Do not confuse with the static method field.</p>
-
+    <p>Calls value_for on the desired field. Do not confuse with the static method field.</p>
 
   </div>
 </div>
@@ -434,12 +422,12 @@
       <pre class="lines">
 
 
-199
-200
-201</pre>
+220
+221
+222</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/compony/model_mixin.rb', line 199</span>
+      <pre class="code"><span class="info file"># File 'lib/compony/model_mixin.rb', line 220</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_field'>field</span><span class='lparen'>(</span><span class='id identifier rubyid_field_name'>field_name</span><span class='comma'>,</span> <span class='id identifier rubyid_controller'>controller</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_fields'>fields</span><span class='lbracket'>[</span><span class='id identifier rubyid_field_name'>field_name</span><span class='period'>.</span><span class='id identifier rubyid_to_sym'>to_sym</span><span class='rbracket'>]</span><span class='period'>.</span><span class='id identifier rubyid_value_for'>value_for</span><span class='lparen'>(</span><span class='kw'>self</span><span class='comma'>,</span> <span class='label'>controller:</span><span class='rparen'>)</span>
@@ -460,9 +448,9 @@
   
 </h3><div class="docstring">
   <div class="discussion">
-    
-<p>Retrieves feasibility for the given instance and returns a string holding all reasons preventing the feasibility. Returns an empty string if feasible. Messages are joined using commata. The first character is capitalized and a period is added to the end. Conceptually, this is comparable to a model’s <code>full_messages</code>.</p>
-
+    <p>Retrieves feasibility for the given instance and returns a string holding all reasons preventing the feasibility. Returns an empty string if feasible.
+Messages are joined using commata. The first character is capitalized and a period is added to the end.
+Conceptually, this is comparable to a model's <code>full_messages</code>.</p>
 
   </div>
 </div>
@@ -480,9 +468,7 @@
       
       
         &mdash;
-        <div class='inline'>
-<p>the action that the feasibility should be checked for, e.g. :destroy</p>
-</div>
+        <div class='inline'><p>the action that the feasibility should be checked for, e.g. :destroy</p></div>
       
     </li>
   
@@ -495,14 +481,14 @@
       <pre class="lines">
 
 
-192
-193
-194
-195
-196</pre>
+213
+214
+215
+216
+217</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/compony/model_mixin.rb', line 192</span>
+      <pre class="code"><span class="info file"># File 'lib/compony/model_mixin.rb', line 213</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_full_feasibility_messages'>full_feasibility_messages</span><span class='lparen'>(</span><span class='id identifier rubyid_action_name'>action_name</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_text'>text</span> <span class='op'>=</span> <span class='id identifier rubyid_feasibility_messages'>feasibility_messages</span><span class='lparen'>(</span><span class='id identifier rubyid_action_name'>action_name</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_join'>join</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>, </span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_upcase_first'>upcase_first</span>
@@ -519,9 +505,9 @@
 </div>
 
       <div id="footer">
-  Generated on Wed Nov 25 14:15:36 2026 by
+  Generated on Tue Dec 15 12:23:15 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.34 (ruby-3.4.9).
+  0.9.47 (ruby-4.0.10).
 </div>
 
     </div>

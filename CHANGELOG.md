@@ -1,4 +1,4 @@
-# unreleased
+# 0.12.1
 
 - Fix the autodetected destroy preventions (closes #7). An STI subclass now detects its own `restrict_with_*` associations
   even if its parent model was checked first, and `List` applies the preventions of STI subclasses to their rows. The
