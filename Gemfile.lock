@@ -268,7 +268,7 @@ GEM
       base64
       websocket-extensions (>= 0.1.0)
     websocket-extensions (0.1.5)
-    yard (0.9.34)
+    yard (0.9.47)
     zeitwerk (2.8.2)
 
 PLATFORMS
